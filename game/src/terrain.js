@@ -88,7 +88,7 @@ export function drawGround(ctx, g) {
   }
   // Pine ridge (west) + scattered trees; harbour town houses (south-east).
   const treePts = trees.map((t) => ({ t, p: project(g, t.x < 1500 ? t.x * 0.72 : t.x, t.y) }))
-    .filter(({ p }) => onScreen(p, 120)).sort((a, b) => b.p.fwd - a.p.fwd).slice(-190);
+    .filter(({ p }) => onScreen(p, 120)).sort((a, b) => b.p.fwd - a.p.fwd).slice(-135);
   for (const { p } of treePts) {
     const s = Math.max(2, 54 * p.scale);
     ctx.fillStyle = '#1f5c3d';
@@ -121,7 +121,7 @@ function drawRunways(ctx, g) {
     // Threshold bars + windsock so a strip reads as a runway at thumbnail size.
     ctx.fillStyle = '#ffd60a';
     for (let i = -2; i <= 2; i++) { const q = corner(-len / 2 + 26, i * 13); ctx.fillRect(q.x - 3, q.y - 2, 7 * p.scale + 2, 4); }
-    if (p.scale > 0.16) {
+    if (p.scale > 0.30) {
       ctx.font = `700 ${Math.max(13, 30 * p.scale)}px system-ui, sans-serif`;
       ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(10,30,20,0.75)';
       ctx.fillText(field.name, p.x + 2, p.y - 34 * p.scale + 2);
@@ -137,7 +137,7 @@ export function drawWorldObjects(ctx, g) {
     if (!onScreen(p, 700)) continue;
     const r = front.r * p.scale * 1.15;
     const grd = ctx.createRadialGradient(p.x, p.y, r * 0.1, p.x, p.y, r);
-    grd.addColorStop(0, 'rgba(38,42,72,0.78)'); grd.addColorStop(0.75, 'rgba(58,64,105,0.5)'); grd.addColorStop(1, 'rgba(58,64,105,0)');
+    grd.addColorStop(0, 'rgba(38,42,72,0.52)'); grd.addColorStop(0.75, 'rgba(58,64,105,0.34)'); grd.addColorStop(1, 'rgba(58,64,105,0)');
     ctx.fillStyle = grd; ctx.beginPath(); ctx.ellipse(p.x, p.y, r, r * 0.52, 0, 0, 7); ctx.fill();
     ctx.strokeStyle = 'rgba(255,214,64,0.85)'; ctx.lineWidth = 3;
     ctx.beginPath();

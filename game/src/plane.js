@@ -64,8 +64,8 @@ export function drawAircraft(ctx, g) {
   ctx.fillStyle = trim;
   ctx.beginPath(); ctx.moveTo(-13, 108); ctx.lineTo(0, 34); ctx.lineTo(16, 108); ctx.closePath(); ctx.fill();
   // Fuselage tapering to the nose, panel lines, exhausts.
-  const body = ctx.createLinearGradient(0, -120, 0, 120);
-  body.addColorStop(0, paint); body.addColorStop(1, trim);
+  const body = ctx.createLinearGradient(-44, 0, 44, 0);
+  body.addColorStop(0, paint); body.addColorStop(0.5, '#ffffff'); body.addColorStop(0.58, paint); body.addColorStop(1, paint);
   ctx.fillStyle = body;
   ctx.beginPath();
   ctx.moveTo(0, -132); ctx.quadraticCurveTo(40, -84, 44, -6); ctx.quadraticCurveTo(40, 74, 18, 116);
