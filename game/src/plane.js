@@ -35,6 +35,14 @@ export function drawAircraft(ctx, g) {
   const sh = project(g, g.x, g.y, 0);
   ctx.fillStyle = 'rgba(20,40,20,0.35)';
   ctx.beginPath(); ctx.ellipse(cx + 26, Math.min(VIEW.h - 26, sh.y + 120), 120, 20, 0, 0, 7); ctx.fill();
+  // Wingtip vapour trails: speed you can see.
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  for (const sx of [-238, 238]) {
+    ctx.beginPath();
+    ctx.moveTo(cx + sx * Math.cos(g.bank * 0.62), cy + 40 + sx * Math.sin(g.bank * 0.62) * 0.4);
+    ctx.quadraticCurveTo(cx + sx * 1.04, cy + 96, cx + sx * 0.92, cy + 148);
+    ctx.stroke();
+  }
   ctx.save(); ctx.translate(cx, cy); ctx.rotate(g.bank * 0.62);
   const paint = g.plane.paint, trim = g.plane.trim;
   // Main wing with dihedral, aileron lines and roundels.

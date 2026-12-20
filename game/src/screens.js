@@ -98,9 +98,9 @@ export function drawReport(ctx, g, career) {
   ctx.fillStyle = '#fff'; ctx.font = '800 24px system-ui, sans-serif';
   ctx.fillText(`${g.sortie.name} · ${g.plane.name} · landed ${g.to.name}`, VIEW.w / 2, 206);
   const lines = [
-    [`Landing grade`, `${g.grade.marks}/100  (centreline ${g.grade.centre}% · sink ${g.grade.sink} · ${g.grade.speed} kt)`],
+    [`Landing grade`, `${g.grade.marks}/100 · centreline ${g.grade.centre}% · sink ${g.grade.sink} · ${g.grade.speed} kt`],
     [`Rings threaded`, `${g.ringsHit}/${g.rings.length}`],
-    [`Pods delivered`, `${g.delivered}/${g.sortie.pods}  (longest chain pays the bonus)`],
+    [`Pods delivered`, `${g.delivered}/${g.sortie.pods} · chain bonus paid`],
     [`Rescue flares`, `${g.flares}/3`],
     [`Time`, `${Math.round(g.time)}s  (par ${g.sortie.par}s)`],
     [`Fuel / hull left`, `${Math.round(g.fuel)} / ${Math.round(g.hull)}`],
@@ -110,8 +110,8 @@ export function drawReport(ctx, g, career) {
     const y = 262 + i * 46;
     ctx.textAlign = 'left'; ctx.fillStyle = '#8ecae6'; ctx.font = '800 21px system-ui, sans-serif';
     ctx.fillText(k, 350, y);
-    ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = '900 23px system-ui, sans-serif';
-    ctx.fillText(v, 930, y);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = '900 21px system-ui, sans-serif';
+    ctx.fillText(v, 548, y, 390);
   });
   ctx.textAlign = 'center'; ctx.fillStyle = '#7bf1a8'; ctx.font = '900 26px system-ui, sans-serif';
   ctx.fillText('ENTER next sortie · ESC hangar board', VIEW.w / 2, 592);

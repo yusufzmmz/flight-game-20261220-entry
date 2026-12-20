@@ -37,13 +37,16 @@ export function poseShot(name, career) {
     g.rings.forEach((r, i) => { r.hit = i < 3; });
     g.chain = g.pods.slice(0, 3); g.chain.forEach((p) => { p.state = 'chained'; });
     g.inFront = { name: 'Glass Squall' };
-    g.callout = 'GLASS SQUALL — HULL 74 · RING 4 AHEAD'; g.calloutT = 9;
-    g.objective = 'Cross the front, keep the hull whole · rings 3/6 · then land';
+    g.grade = { marks: 88, centre: 92, sink: 2, speed: 79, word: 'GREASED IT', jobsDone: true };
+    g.delivered = 3; g.flares = 0; g.score = 2140; g.time = 118; g.fuel = 44; g.hull = 74;
+    g.ringsHit = 6; g.rings.forEach((r) => { r.hit = true; });
+    g.objective = 'Cross the front, keep the hull whole · rings 6/6 · landed';
+    g.calloutT = 0; g.inFront = null;
     seedTrail(g);
-    return { screen: 'fly', game: g };
+    return { screen: 'report', game: g };
   }
   // play (cover): greedy chain of six, gold ring dead ahead, callout with the numbers.
-  career.plane = 3; // Badger Hauler, chain cap 9
+  career.plane = 8; // Nightjar Ace, chain cap 7
   const g = startSortie(career, 5, 7); // Quiltford Greed Run, 8 pods
   const ring = g.rings[2];
   g.x = ring.x - 780; g.y = ring.y + 300;
@@ -54,6 +57,7 @@ export function poseShot(name, career) {
   g.chain = g.pods.slice(0, 6); g.chain.forEach((p) => { p.state = 'chained'; });
   g.callout = 'CLANK! CHAIN x6 — DRAG +51% · RING 3 AHEAD'; g.calloutT = 9;
   g.objective = 'Chain 8 pods, drop them on Pebblewick Strip — delivered 0/8 · rings 2/6';
+  g.rival = { name: 'VEX', paint: '#ef476f', pace: 0.94, t: 0.4, x: ring.x + 260, y: ring.y - 190 };
   seedTrail(g);
   return { screen: 'fly', game: g };
 }
