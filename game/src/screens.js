@@ -46,7 +46,7 @@ export function drawBoard(ctx, career) {
   ctx.fillStyle = '#ffd60a'; ctx.font = '900 23px system-ui, sans-serif';
   ctx.fillText('16 SORTIES  (↑↓)', 452, 188);
   ctx.fillStyle = '#bfe9ff'; ctx.font = '700 15px system-ui, sans-serif';
-  ctx.fillText('chain · rings · rescue · race · storm · landing', 648, 188);
+  ctx.fillText('chain · rings · race · storm', 648, 188);
   SORTIES.forEach((s, i) => {
     const col = i < 8 ? 0 : 1, row = i % 8;
     const x = 452 + col * 262, y = 224 + row * 47;

@@ -113,7 +113,7 @@ function drawObjectiveChevron(ctx, g) {
 
 function drawMinimap(ctx, g) {
   const x = VIEW.w - 256, y = VIEW.h - 196, w = 238, h = 178;
-  panel(ctx, x, y, w, h, 0.78);
+  panel(ctx, x, y, w, h, 0.94);
   ctx.textAlign = 'left'; ctx.fillStyle = '#8ecae6'; ctx.font = '800 15px system-ui, sans-serif';
   ctx.fillText('ATLAS — 8 AIRFIELDS', x + 14, y + 24);
   const mx = (wx) => x + 14 + (wx / 4000) * (w - 28);

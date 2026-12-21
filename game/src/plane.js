@@ -9,9 +9,9 @@ export function drawChain(ctx, g) {
   const anchor = { x: VIEW.w / 2 - g.bank * 40, y: VIEW.h * 0.68 + 44 };
   const pts = g.chain.map((pod, i) => ({
     pod, i,
-    x: anchor.x - 62 - i * 54 + Math.sin(g.time * 2.2 + i * 0.9) * 10,
-    y: anchor.y + 22 + i * 18 + Math.cos(g.time * 2.6 + i) * 6,
-    s: Math.max(34, 56 - i * 2.4),
+    x: anchor.x - 58 - i * 48 + Math.sin(g.time * 2.2 + i * 0.9) * 6,
+    y: anchor.y + 20 + i * 15 + Math.cos(g.time * 2.6 + i) * 4,
+    s: Math.max(30, 46 - i * 2),
   }));
   ctx.strokeStyle = 'rgba(38,50,74,0.9)'; ctx.lineWidth = 3; ctx.setLineDash([7, 5]);
   ctx.beginPath(); ctx.moveTo(anchor.x, anchor.y);
@@ -30,7 +30,7 @@ export function drawChain(ctx, g) {
 }
 
 export function drawAircraft(ctx, g) {
-  const cx = VIEW.w / 2 - g.bank * 40, cy = VIEW.h * 0.70 - g.pitch * 26;
+  const cx = VIEW.w / 2 - g.bank * 40, cy = VIEW.h * 0.68 - g.pitch * 26;
   // Ground shadow: altitude you can read without looking at the dial.
   const sh = project(g, g.x, g.y, 0);
   ctx.fillStyle = 'rgba(20,40,20,0.35)';
@@ -43,7 +43,7 @@ export function drawAircraft(ctx, g) {
     ctx.quadraticCurveTo(cx + sx * 1.04, cy + 96, cx + sx * 0.92, cy + 148);
     ctx.stroke();
   }
-  ctx.save(); ctx.translate(cx, cy); ctx.rotate(g.bank * 0.62);
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(g.bank * 0.62); ctx.scale(0.8, 0.8);
   const paint = g.plane.paint, trim = g.plane.trim;
   // Main wing with dihedral, aileron lines and roundels.
   ctx.fillStyle = paint;
@@ -55,8 +55,8 @@ export function drawAircraft(ctx, g) {
   ctx.fillStyle = trim;
   ctx.fillRect(-252, 22, 54, 26); ctx.fillRect(198, 22, 54, 26);
   for (const sx of [-150, 150]) {
-    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(sx, 22, 21, 0, 7); ctx.fill();
-    ctx.fillStyle = '#d90429'; ctx.beginPath(); ctx.arc(sx, 22, 11, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(sx, 22, 16, 0, 7); ctx.fill();
+    ctx.fillStyle = '#d90429'; ctx.beginPath(); ctx.arc(sx, 22, 8, 0, 7); ctx.fill();
   }
   // Tailplane + fin, close to camera at the bottom of the frame.
   ctx.fillStyle = paint;
@@ -95,9 +95,4 @@ export function drawAircraft(ctx, g) {
   ctx.strokeStyle = 'rgba(255,214,64,0.9)'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.ellipse(0, 66, 24, 9, 0, 0, 7); ctx.stroke();
   ctx.restore();
-  if (g.chain.length) {
-    ctx.font = '900 30px system-ui, sans-serif'; ctx.textAlign = 'center';
-    ctx.fillStyle = '#26324a'; ctx.fillText(`CHAIN x${g.chain.length}`, cx + 2, cy + 168);
-    ctx.fillStyle = '#ffd60a'; ctx.fillText(`CHAIN x${g.chain.length}`, cx, cy + 166);
-  }
 }

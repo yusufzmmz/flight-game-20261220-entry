@@ -121,7 +121,7 @@ function drawRunways(ctx, g) {
     // Threshold bars + windsock so a strip reads as a runway at thumbnail size.
     ctx.fillStyle = '#ffd60a';
     for (let i = -2; i <= 2; i++) { const q = corner(-len / 2 + 26, i * 13); ctx.fillRect(q.x - 3, q.y - 2, 7 * p.scale + 2, 4); }
-    if (p.scale > 0.30) {
+    if (p.scale > 0.45) {
       ctx.font = `700 ${Math.max(13, 30 * p.scale)}px system-ui, sans-serif`;
       ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(10,30,20,0.75)';
       ctx.fillText(field.name, p.x + 2, p.y - 34 * p.scale + 2);
@@ -143,7 +143,7 @@ export function drawWorldObjects(ctx, g) {
     ctx.beginPath();
     const lx = p.x + Math.sin(g.time * 3 + front.x) * r * 0.3;
     ctx.moveTo(lx, p.y - r * 0.3); ctx.lineTo(lx - 12, p.y + 6); ctx.lineTo(lx + 4, p.y + 6); ctx.lineTo(lx - 8, p.y + r * 0.42); ctx.stroke();
-    if (p.scale > 0.21) {
+    if (p.scale > 0.38) {
       ctx.font = `800 ${Math.max(15, 34 * p.scale)}px system-ui, sans-serif`; ctx.textAlign = 'center';
       ctx.fillStyle = '#ffe66d'; ctx.fillText(front.name.toUpperCase(), p.x, Math.max(214, p.y - r * 0.52));
     }
@@ -178,13 +178,15 @@ export function drawWorldObjects(ctx, g) {
     const p = project(g, ring.x, ring.y, ring.alt);
     if (!onScreen(p, 320) || p.fwd < 30) continue;
     const r = Math.max(14, 150 * p.scale) * (ring === next ? 1 + 0.07 * Math.sin(g.time * 5) : 1);
-    ctx.strokeStyle = ring.hit ? 'rgba(120,220,140,0.30)' : ring === next ? '#ffd60a' : 'rgba(255,183,3,0.8)';
-    ctx.lineWidth = Math.max(4, 15 * p.scale);
+    ctx.strokeStyle = ring === next ? '#ffd60a' : 'rgba(255,183,3,0.45)';
+    ctx.lineWidth = ring === next ? Math.max(5, 15 * p.scale) : Math.max(3, 8 * p.scale);
     ctx.beginPath(); ctx.ellipse(p.x, p.y, r, r * 0.82, 0, 0, 7); ctx.stroke();
-    ctx.fillStyle = '#26324a'; ctx.beginPath(); ctx.arc(p.x, p.y - r * 0.82, Math.max(11, 24 * p.scale), 0, 7); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = `800 ${Math.max(13, 26 * p.scale)}px system-ui, sans-serif`;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(ring.n), p.x, p.y - r * 0.82);
-    ctx.textBaseline = 'alphabetic';
+    if (ring === next) {
+      ctx.fillStyle = '#26324a'; ctx.beginPath(); ctx.arc(p.x, p.y - r * 0.82, Math.max(11, 24 * p.scale), 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = `800 ${Math.max(13, 26 * p.scale)}px system-ui, sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(ring.n), p.x, p.y - r * 0.82);
+      ctx.textBaseline = 'alphabetic';
+    }
   }
   // Rival courier, small but named, racing the same gates.
   if (g.rival) {
